@@ -1,37 +1,40 @@
+# Opens a pull request for a pushed branch that has none yet.
 name: Create or Update PR
 
 on:
   push:
     branches-ignore:
       - main
-      - master
+      - "dependabot/**"
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
   create-pull-request:
+    name: Make sure the branch has a pull request
     runs-on: ubuntu-latest
-    if: ${{ github.ref != github.event.repository.default_branch }}
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Create Pull Request with GitHub API
+      # Needs the repository setting "Allow GitHub Actions to create and approve pull requests";
+      # without it the step fails instead of reporting a pull request that does not exist.
+      # GitHub starts no checks for a pull request opened with this token: close and reopen it once.
+      - name: Open a pull request if none exists
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REPO_OWNER: ${{ github.repository_owner }}
-          REPO_NAME: ${{ github.event.repository.name }}
-          BASE_BRANCH: main  # target branch of the
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+          BASE: ${{ github.event.repository.default_branch }}
         run: |
-          BRANCH_NAME=$(echo "${GITHUB_REF}" | sed 's|refs/heads/||')
-          curl -X POST \
-            -H "Authorization: token $GITHUB_TOKEN" \
-            -H "Accept: application/vnd.github.v3+json" \
-            https://api.github.com/repos/$REPO_OWNER/$REPO_NAME/pulls \
-            -d "$(jq -n \
-              --arg title "PR for $BRANCH_NAME" \
-              --arg head "$BRANCH_NAME" \
-              --arg base "$BASE_BRANCH" \
-              '{title: $title, head: $head, base: $base, body: "Automatically created Pull Request to merge $head --> $base"}')"
+          set -Eeuo pipefail
+          open="$(gh pr list --repo "${REPO}" --state open --head "${BRANCH}" --json number --jq 'length')"
+          if [ "${open}" -gt 0 ]; then
+            echo "Branch ${BRANCH} already has an open pull request."
+            exit 0
+          fi
+          gh pr create --repo "${REPO}" --base "${BASE}" --head "${BRANCH}" \
+            --title "PR for ${BRANCH}" \
+            --body "Automatically created pull request to merge ${BRANCH} into ${BASE}. Close and reopen it once to start the required checks."

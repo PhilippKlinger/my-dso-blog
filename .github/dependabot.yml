@@ -1,4 +1,5 @@
 version: 2
+# cooldown: wait 14 days before proposing a new release; security updates are not delayed.
 updates:
   - package-ecosystem: "npm"
     directory: "/"
@@ -7,6 +8,8 @@ updates:
       day: "monday"
       time: "06:00"
       timezone: "Europe/Berlin"
+    cooldown:
+      default-days: 14
     open-pull-requests-limit: 5
     versioning-strategy: "increase"
     commit-message:
@@ -32,6 +35,8 @@ updates:
       day: "monday"
       time: "06:00"
       timezone: "Europe/Berlin"
+    cooldown:
+      default-days: 14
     open-pull-requests-limit: 5
     commit-message:
       prefix: "chore(ci)"
@@ -51,6 +56,8 @@ updates:
       day: "monday"
       time: "06:00"
       timezone: "Europe/Berlin"
+    cooldown:
+      default-days: 14
     open-pull-requests-limit: 3
     commit-message:
       prefix: "chore(docker)"

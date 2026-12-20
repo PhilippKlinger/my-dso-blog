@@ -87,7 +87,7 @@ The build writes the production site to `build/`.
 
 ### Deployment
 
-The workflows under `.github/workflows/` typecheck and build pull requests targeting `main`; the build is a required check before a merge. Pushes to `main` deploy the built site to GitHub Pages; set the Pages source to **GitHub Actions**.
+The workflows under `.github/workflows/` typecheck and build pull requests targeting `main`; the build is a required check before a merge. Pushes to `main` deploy the built site to GitHub Pages; set the Pages source to **GitHub Actions**. gitleaks scans for secrets and zizmor lints the workflows; actions are pinned by commit SHA.
 
 ## Related repositories
 
