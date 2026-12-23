@@ -37,8 +37,8 @@ The server accepts only key-based SSH and serves only the reverse proxy to the i
 ## Evidence
 
 - [V-Server setup README](https://github.com/PhilippKlinger/v-server-setup/blob/main/README.md) — the full setup with decisions and verification, for example [SSH hardening](https://github.com/PhilippKlinger/v-server-setup/blob/main/README.md#2-ssh-hardening), [firewall](https://github.com/PhilippKlinger/v-server-setup/blob/main/README.md#3-firewall), [edge proxy and network separation](https://github.com/PhilippKlinger/v-server-setup/blob/main/README.md#8-edge-proxy-and-network-separation), [delivery](https://github.com/PhilippKlinger/v-server-setup/blob/main/README.md#9-delivery) and [backup and restore](https://github.com/PhilippKlinger/v-server-setup/blob/main/README.md#11-backup-and-restore).
-- [vps-edge](https://github.com/PhilippKlinger/vps-edge) — Caddy configuration, networks, and CI that tests the proxy.
-- [vps-monitoring](https://github.com/PhilippKlinger/vps-monitoring) — Uptime Kuma stack and status page allowlist.
+- [vps-edge](https://github.com/PhilippKlinger/vps-edge) — Caddy configuration, networks, status page allowlist, and CI that tests the proxy.
+- [vps-monitoring](https://github.com/PhilippKlinger/vps-monitoring) — Uptime Kuma stack behind the public status page.
 - [videoflix-deploy](https://github.com/PhilippKlinger/videoflix-deploy) — digest-pinned images, deploy workflow with smoke test and rollback, backup and restore test.
 - [vps-incident-assistant](https://github.com/PhilippKlinger/vps-incident-assistant) — alert to GitHub issue, analysis drafted with an LLM on Amazon Bedrock (EU), only public data is sent there.
 - [Public status page](https://status.philipp-klinger.com) — live monitoring of the services on this server.
